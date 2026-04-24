@@ -1,0 +1,464 @@
+/* CSS Variables for Theme Support */
+:root {
+    --primary-color: #1c3e60;
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --header-bg: #1c3e60;
+    --header-text: #ffffff;
+    --nav-bg: #f8f9fa;
+    --nav-active-color: #1c3e60;
+    --nav-inactive-color: #6c757d;
+}
+
+.dark-theme {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --header-bg: #000000;
+    --nav-bg: #1e1e1e;
+    --nav-active-color: #ffffff;
+    --nav-inactive-color: #888888;
+}
+
+/* Global Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Fixed Header */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 60px;
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Fixed Bottom Navigation */
+nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 65px;
+    background-color: var(--nav-bg);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--nav-inactive-color);
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.nav-item.active {
+    color: var(--nav-active-color);
+}
+
+.nav-item .icon {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+/* Main Content Area */
+main {
+    padding: 70px 15px 75px 15px; /* Adjust for fixed header/nav */
+    min-height: 100vh;
+}
+
+/* Parking View Styles */
+.parking-card {
+    background: var(--bg-color);
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.parking-card.pinned {
+    border-left: 4px solid #ffc107;
+    background-color: rgba(255, 193, 7, 0.05);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.cp-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.pin-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #ffc107;
+    cursor: pointer;
+    padding: 0 5px;
+}
+
+.card-body {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+.spaces {
+    font-weight: 600;
+}
+
+.spaces.available {
+    color: #28a745;
+}
+
+.spaces.full {
+    color: #dc3545;
+}
+
+.distance {
+    color: var(--nav-inactive-color);
+}
+
+/* Settings View Styles */
+.setting-group {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: rgba(0,0,0,0.03);
+    border-radius: 8px;
+}
+
+.setting-group h3 {
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: var(--primary-color);
+}
+
+/* Events View Styles */
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: rgba(0,0,0,0.03);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.filter-bar input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+.filter-bar button {
+    padding: 8px 15px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+}
+
+.event-card {
+    background: var(--bg-color);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.event-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.event-info {
+    padding: 15px;
+}
+
+.event-date {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--nav-inactive-color);
+    margin-bottom: 5px;
+}
+
+.event-title {
+    font-size: 1.1rem;
+    line-height: 1.3;
+}
+
+/* Weather View Styles */
+.snap-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 15px;
+    padding-bottom: 20px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.snap-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.snap-container::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+
+.weather-card {
+    flex: 0 0 85%; /* Shows partial next card to indicate scroll */
+    scroll-snap-align: center;
+    background: var(--bg-color);
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 15px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.weather-date {
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.weather-icon-wrapper {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 20px;
+}
+
+.weather-svg {
+    width: 100%;
+    height: 100%;
+    stroke: var(--text-color);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    transition: all 0.3s ease;
+}
+
+/* Hover Animation per Requirements */
+.weather-card:hover .weather-svg {
+    stroke: #1c3e60;
+    stroke-width: 1;
+    fill: none;
+    animation: svg-dash-anim 2s infinite alternate;
+}
+
+@keyframes svg-dash-anim {
+    from {
+        stroke-dasharray: 50;
+        stroke-dashoffset: 200;
+    }
+    to {
+        stroke-dasharray: 200;
+        stroke-dashoffset: 0;
+    }
+}
+
+.weather-status {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: var(--nav-inactive-color);
+}
+
+.weather-temps {
+    display: flex;
+    gap: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.weather-temps .high {
+    color: #ff6b6b;
+}
+
+/* Travel Planner Styles */
+.planner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.fab-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 85px; /* Above nav bar */
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: white;
+    font-size: 30px;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 900;
+}
+
+.plan-card {
+    display: flex;
+    background: var(--bg-color);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.plan-img-small {
+    width: 100px;
+    flex-shrink: 0;
+}
+
+.plan-img-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.plan-details {
+    padding: 12px;
+    flex-grow: 1;
+}
+
+.plan-date-range {
+    font-size: 0.75rem;
+    color: var(--nav-inactive-color);
+    font-weight: bold;
+}
+
+.plan-location {
+    font-size: 1.1rem;
+    margin: 4px 0;
+}
+
+.plan-desc {
+    font-size: 0.85rem;
+    color: var(--nav-inactive-color);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.plan-time {
+    display: block;
+    margin-top: 8px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: var(--primary-color);
+}
+
+/* Planner Form Styles */
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+.planner-form .form-group {
+    margin-bottom: 15px;
+}
+
+.planner-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.planner-form input, 
+.planner-form select, 
+.planner-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 8px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+.planner-form textarea {
+    height: 100px;
+    resize: none;
+}
+
+.img-preview {
+    margin-top: 10px;
+    width: 100%;
+    height: 150px;
+    border: 1px dashed rgba(0,0,0,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.img-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.empty-msg {
+    text-align: center;
+    margin-top: 50px;
+    color: var(--nav-inactive-color);
+}
